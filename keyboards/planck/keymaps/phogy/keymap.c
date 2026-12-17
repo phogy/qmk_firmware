@@ -96,7 +96,7 @@ enum planck_layers {
       { k35, k37, k38, k33, k34, k36 } \
   }
 
-  #undef LAYOUT_planck_grid 
+  #undef LAYOUT_planck_grid
   #define LAYOUT_planck_grid LAYOUT_rev6_grid
 #endif
 
@@ -123,14 +123,14 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
 
   [_RAISE] = LAYOUT_planck_grid(
-            KC_1, KC_2, KC_3, KC_4, KC_5, KC_BRK, 
-            KC_INSERT, KC_6, KC_7, KC_8, KC_9, KC_0, 
-            KC_F1, KC_F2, KC_F3, KC_F4, KC_F5, CTRL_TAB_OPEN, 
-            KC_TRANSPARENT, KC_PGUP, KC_HOME, KC_UP, KC_END, KC_F11, 
-            KC_F6, KC_F7, KC_F8, KC_F9, KC_F10, KC_TRANSPARENT, 
-            KC_TRANSPARENT, KC_PGDOWN, KC_LEFT, KC_DOWN, KC_RIGHT, KC_ENTER, 
-            LWIN_T(KC_DOT), KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, 
-            KC_NO, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_F12), 
+            KC_1, KC_2, KC_3, KC_4, KC_5, KC_BRK,
+            KC_INSERT, KC_6, KC_7, KC_8, KC_9, KC_0,
+            KC_F1, KC_F2, KC_F3, KC_F4, KC_F5, CTRL_TAB_OPEN,
+            KC_TRANSPARENT, KC_PGUP, KC_HOME, KC_UP, KC_END, KC_F11,
+            KC_F6, KC_F7, KC_F8, KC_F9, KC_F10, KC_TRANSPARENT,
+            KC_TRANSPARENT, KC_PGDOWN, KC_LEFT, KC_DOWN, KC_RIGHT, KC_ENTER,
+            LWIN_T(KC_DOT), KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT,
+            KC_NO, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_F12),
 
   [_ADJUST] = LAYOUT_planck_grid(
     MO(_MOUSE), TO(_MIDIPAD), KC_TRANSPARENT,KC_TRANSPARENT,KC_TRANSPARENT,LGUI(KC_BRK),
@@ -154,16 +154,16 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
   [_SPECIALCHARS] = LAYOUT_planck_grid(
     HALF_SIGN, SUPERSCRIPT_TWO, SUPERSCRIPT_THREE, QUARTER_SIGN, THREE_QUARTERS_SIGN, KC_NO,
-    PLUSMINUS_SIGN, KC_NO, INV_QUESTION, C_CEDILJ, REGISTERED_SIGN, KC_NO, 
-    AE_DANISH, OE_DANISH, SE_EURO, U_GERMAN, KC_NO, SOFT_HYPHEN, 
-    KC_NO, DEGREE_SIGN, LONG_DASH, TRADEMARK_SIGN, N_SPANISH, SZ_GERMAN, 
-    ELLIPSIS_SIGN, KC_NO, KC_NO, INV_EXCLAMATION, MULTIPLY_SIGN, DIVISION_SIGN, 
+    PLUSMINUS_SIGN, KC_NO, INV_QUESTION, C_CEDILJ, REGISTERED_SIGN, KC_NO,
+    AE_DANISH, OE_DANISH, SE_EURO, U_GERMAN, KC_NO, SOFT_HYPHEN,
+    KC_NO, DEGREE_SIGN, LONG_DASH, TRADEMARK_SIGN, N_SPANISH, SZ_GERMAN,
+    ELLIPSIS_SIGN, KC_NO, KC_NO, INV_EXCLAMATION, MULTIPLY_SIGN, DIVISION_SIGN,
     BULLET_SIGN, PERMILLE_SIGN, SE_MU, COPYRIGHT_SIGN, KC_NO, CENT_SIGN,
-    KC_NO, KC_RCTRL, KC_RALT, KC_RSHIFT, KC_NO, NO_BREAK_SPACE, 
+    KC_NO, KC_RCTRL, KC_RALT, KC_RSHIFT, KC_NO, NO_BREAK_SPACE,
     KC_NO, KC_NO, KC_LSHIFT, KC_NO, KC_NO, KC_NO
   ),
-  
-  
+
+
   [_MIDIPAD] = LAYOUT_planck_grid(
     MI_C_3, MI_Cs_3, MI_D_3, MI_Ds_3, MI_E_3, MI_F_3, MI_Fs_3, MI_G_3, MI_Gs_3, MI_A_3, MI_As_3, MI_B_3,
     MI_C_2, MI_Cs_2, MI_D_2, MI_Ds_2, MI_E_2, MI_F_2, MI_Fs_2, MI_G_2, MI_Gs_2, MI_A_2, MI_As_2, MI_B_2,
@@ -418,7 +418,7 @@ void set_layer_color(int layer) {
 
 void rgb_matrix_indicators_user(void) {
   if (g_suspend_state || keyboard_config.disable_layer_led) { return; }
-  
+
   set_layer_color(biton32(layer_state));
 }
 
@@ -427,15 +427,18 @@ static bool isFirstShiftedCharacter = false;
 static bool isAltTabActive = false;
 static bool isCtrlTabActive = false;
 static bool isMacMode = false;
+static bool isMacModeCmdEmulateActive = false;
 
 static bool register_translated_keyrecord(const keyrecord_t *original_record, uint16_t modifiers, uint16_t keycode) {
   if (original_record->event.pressed) {
-    if (modifiers != 0)
+    if (modifiers != 0) {
       register_mods(modifiers);
+    }
     register_code(keycode);
   } else {
-    if (modifiers != 0)
+    if (modifiers != 0) {
       unregister_mods(modifiers);
+    }
     unregister_code(keycode);
   }
   return false;
