@@ -449,10 +449,6 @@ static bool process_record_user_mac(uint16_t keycode, const keyrecord_t *record)
       return register_translated_keyrecord(record, MOD_MASK_GUI, KC_C);
     case GENERIC_PASTE:
       return register_translated_keyrecord(record, MOD_MASK_GUI, KC_V);
-    case KC_LCTRL:
-      return register_translated_keyrecord(record, 0, KC_LCMD);
-    case KC_LGUI:
-      return register_translated_keyrecord(record, 0, KC_LCTRL);
     case SE_LCBR:
       return register_translated_keyrecord(record, MOD_MASK_SA, KC_8);
     case SE_RCBR:
@@ -474,6 +470,12 @@ static bool process_record_user_mac(uint16_t keycode, const keyrecord_t *record)
       return register_translated_keyrecord(record, MOD_MASK_GUI, KC_LEFT);
     case KC_END:
       return register_translated_keyrecord(record, MOD_MASK_GUI, KC_RIGHT);
+    case SE_HALF:
+      return register_translated_keyrecord(record, 0, KC_NUBS);
+    case SE_LESS:
+      return register_translated_keyrecord(record, 0, SE_LESS_MAC);
+    case SE_GRTR:
+      return register_translated_keyrecord(record, MOD_MASK_SHIFT, SE_LESS_MAC);
   }
 
   return true;
@@ -729,6 +731,25 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
         unregister_code(KC_TAB);
       }
       break;
+  }
+
+  if (isMacMode) {
+    /*
+     * This thing makes Ctrl+Alt pressed act as Cmd in Mac mode
+     */
+    if ((keycode == KC_LCTRL && (isMacModeCmdEmulateActive || (get_mods() & MOD_MASK_ALT))) ||
+        (keycode == KC_LALT && (isMacModeCmdEmulateActive || (get_mods() & MOD_MASK_CTRL)))) {
+      if (record->event.pressed) {
+        del_mods(MOD_MASK_CA);
+        isMacModeCmdEmulateActive = true;
+        register_code(KC_LCMD);
+      } else {
+        unregister_code(KC_LCMD);
+        isMacModeCmdEmulateActive = false;
+        set_mods(keycode == KC_LCTRL ? MOD_BIT(KC_LALT) : MOD_BIT(KC_LCTRL));
+      }
+      return false;
+    }
   }
 
   if (!IS_LAYER_ON(_GAMING) && isForceAltShift && isFirstShiftedCharacter)
